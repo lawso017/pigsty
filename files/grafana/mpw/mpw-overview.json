@@ -1711,10 +1711,10 @@
             "uid": "ds-prometheus"
           },
           "editorMode": "code",
-          "expr": "max(fmp_delayed_job_queue_depth{queue=\"vin_worker\"})",
+          "expr": "max(fmp_delayed_job_queue_depth{queue=\"vin_lookup\"})",
           "hide": false,
           "instant": false,
-          "legendFormat": "vin_worker",
+          "legendFormat": "vin_lookup",
           "range": true,
           "refId": "C"
         },
@@ -1851,10 +1851,10 @@
             "uid": "ds-prometheus"
           },
           "editorMode": "code",
-          "expr": "max(fmp_delayed_job_oldest_age_seconds{queue=\"vin_worker\"})",
+          "expr": "max(fmp_delayed_job_oldest_age_seconds{queue=\"vin_lookup\"})",
           "hide": false,
           "instant": false,
-          "legendFormat": "vin_worker",
+          "legendFormat": "vin_lookup",
           "range": true,
           "refId": "C"
         },
@@ -2098,5 +2098,5 @@
   "timezone": "browser",
   "title": "MPW Overview",
   "uid": "mpw-overview",
-  "version": 4
+  "version": 6
 }
