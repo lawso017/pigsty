@@ -505,8 +505,8 @@
       "targets": [
         {
           "disableTextWrap": false,
-          "editorMode": "builder",
-          "expr": "sum by(job_name) (ha_cron_job_duration_seconds)",
+          "editorMode": "code",
+          "expr": "max by(job_name) (ha_cron_job_duration_seconds and on(job_name, node) (ha_cron_job_last_run_timestamp == on(job_name) group_left() max by(job_name) (ha_cron_job_last_run_timestamp)))",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
           "legendFormat": "{{ip}} {{job_name}}",
@@ -546,21 +546,12 @@
                 "0": {
                   "color": "red",
                   "index": 0,
-                  "text": "0 Successful"
+                  "text": "Failed"
                 },
                 "1": {
-                  "color": "orange",
+                  "color": "green",
                   "index": 1,
-                  "text": "1 Successful"
-                },
-                "2": {
-                  "color": "yellow",
-                  "index": 2,
-                  "text": "2 Successful"
-                },
-                "3": {
-                  "index": 3,
-                  "text": "3 Successful"
+                  "text": "Succeeded"
                 }
               },
               "type": "value"
@@ -606,7 +597,7 @@
         {
           "disableTextWrap": false,
           "editorMode": "code",
-          "expr": "sum by(job_name) (ha_cron_job_success)",
+          "expr": "min by(job_name) (ha_cron_job_success and on(job_name, node) (ha_cron_job_last_run_timestamp == on(job_name) group_left() max by(job_name) (ha_cron_job_last_run_timestamp)))",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
           "legendFormat": "__auto",
